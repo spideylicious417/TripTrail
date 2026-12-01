@@ -25,7 +25,7 @@ export default function Navbar() {
         <NavLink to="/destinations">Destinations</NavLink>
         <NavLink to="/itineraries">My Itinerary</NavLink>
         <NavLink to="/favorites">Favorites</NavLink>
-        {user?.role === "admin" && <NavLink to="/admin/import">Import</NavLink>}
+        {user?.role === "admin" && <NavLink to="/admin">Admin</NavLink>}
       </div>
 
       <div className="nav-actions">

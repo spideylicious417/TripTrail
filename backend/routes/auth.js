@@ -10,6 +10,11 @@ router.post("/register", async (req, res) => {
   if (!name || !email || !password)
     return res.status(400).json({ message: "All fields are required" });
   try {
+    const [s] = await db.query(
+      "SELECT setting_value FROM settings WHERE setting_key = 'allow_registration'"
+    );
+    if (s.length && s[0].setting_value === "false")
+      return res.status(403).json({ message: "Registration is currently closed" });
     const [existing] = await db.query("SELECT id FROM users WHERE email = ?", [email]);
     if (existing.length)
       return res.status(409).json({ message: "Email already registered" });
@@ -33,6 +38,8 @@ router.post("/login", async (req, res) => {
     const user = rows[0];
     if (!user || !(await bcrypt.compare(password, user.password)))
       return res.status(401).json({ message: "Invalid email or password" });
+    if (user.status === "suspended")
+      return res.status(403).json({ message: "This account has been suspended" });
 
     const token = jwt.sign(
       { id: user.id, role: user.role },
