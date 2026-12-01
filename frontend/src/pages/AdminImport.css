@@ -1,0 +1,21 @@
+.ai h1 { color: var(--navy); margin-bottom: 4px; }
+.ai-search { display: flex; gap: 10px; margin: 16px 0; }
+.ai-search input { flex: 1; }
+
+.ai-results { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.ai-item {
+  display: flex; gap: 12px; align-items: center; text-align: left;
+  background: white; color: var(--navy); padding: 8px; border-radius: 10px;
+  border: 2px solid transparent; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+.ai-item:hover { background: var(--sky-faint); }
+.ai-item.active { border-color: var(--primary); background: var(--sky-faint); }
+.ai-item b { display: block; }
+.ai-item small { color: #64748b; }
+.ai-thumb { width: 64px; height: 52px; border-radius: 8px; overflow: hidden; background: #cbd5e1; flex-shrink: 0; }
+.ai-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.ai-form { display: flex; flex-direction: column; gap: 8px; max-width: 420px; }
+.ai-form h3 { margin: 0 0 4px; color: var(--navy); }
+.ai-form label { font-weight: 600; color: var(--navy); }
+.ai-credit { font-size: 0.85rem; margin-top: 24px; }

@@ -1,0 +1,34 @@
+.tf { max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; }
+.tf-back { display: inline-block; margin-bottom: 12px; color: var(--primary); text-decoration: none; font-weight: 600; }
+
+.tf-card {
+  background: white; border-radius: 14px; padding: 28px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.tf-card h1 { margin: 0; color: var(--navy); }
+.tf-sub { margin: 0 0 10px; color: #64748b; }
+.tf-card label { font-weight: 600; color: var(--navy); margin-top: 6px; display: block; }
+.tf-card input, .tf-card select { width: 100%; }
+
+.tf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.tf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.tf-chips button {
+  background: white; color: var(--navy); border: 1px solid #cbd5e1;
+  border-radius: 999px; padding: 6px 14px;
+}
+.tf-chips button:hover { background: var(--sky-faint); }
+.tf-chips button.on { background: var(--primary); color: white; border-color: var(--primary); }
+
+.tf-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+.tf-cancel {
+  background: #e2e8f0; color: var(--navy); text-decoration: none;
+  padding: 8px 14px; border-radius: 6px;
+}
+.tf-cancel:hover { background: #cbd5e1; }
+
+@media (max-width: 500px) {
+  .tf-row { grid-template-columns: 1fr; }
+  .tf-card { padding: 20px; }
+}
