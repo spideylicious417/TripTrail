@@ -18,6 +18,7 @@ import ManageItineraries from "./pages/admin/ManageItineraries";
 import Reviews from "./pages/admin/Reviews";
 import Reports from "./pages/admin/Reports";
 import Settings from "./pages/admin/Settings";
+import Favorites from "./pages/Favorites";
 
 function PublicLayout() {
   return (
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="/destinations" element={<Destinations />} />
         <Route path="/destinations/:id" element={<DestinationDetail />} />
         <Route path="/itineraries" element={<ProtectedRoute><Itineraries /></ProtectedRoute>} />
+        <Route path="/favorites" element={<ProtectedRoute><Favorites /></ProtectedRoute>} />
         <Route element={<PageContainer />}>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />

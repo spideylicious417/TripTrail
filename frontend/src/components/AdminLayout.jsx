@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard, MapPin, Users, CalendarDays, Star, BarChart3, Settings,
@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import "./AdminLayout.css";
+import "./LogoutModal.css";
 
 const LINKS = [
   { to: "/admin", label: "Dashboard", icon: <LayoutDashboard size={20} />, end: true },
@@ -22,6 +23,8 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const cancelRef = useRef(null);
 
   // close the drawer after choosing a page
   useEffect(() => setOpen(false), [location.pathname]);
@@ -41,7 +44,22 @@ export default function AdminLayout() {
     };
   }, [open]);
 
+  // logout dialog: Esc closes it, focus starts on Cancel
+  useEffect(() => {
+    if (!confirmOpen) return;
+    cancelRef.current?.focus();
+    const onKey = (e) => e.key === "Escape" && setConfirmOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [confirmOpen]);
+
+  const askLogout = () => {
+    setOpen(false); // close the mobile drawer first
+    setConfirmOpen(true);
+  };
+
   const handleLogout = () => {
+    setConfirmOpen(false);
     logout();
     navigate("/login");
   };
@@ -73,7 +91,7 @@ export default function AdminLayout() {
 
         <div className="al-bottom">
           <Link to="/"><Globe size={18} /> View website</Link>
-          <button onClick={handleLogout}><LogOut size={18} /> Logout</button>
+          <button onClick={askLogout}><LogOut size={18} /> Logout</button>
         </div>
       </aside>
 
@@ -94,6 +112,29 @@ export default function AdminLayout() {
         </header>
         <main className="al-main"><Outlet /></main>
       </div>
+
+      {confirmOpen && (
+        <div className="lm-overlay" onClick={() => setConfirmOpen(false)}>
+          <div
+            className="lm-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lm-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="lm-title">Log out of TripTrail?</h2>
+            <p>You'll need to log in again to access the admin panel.</p>
+            <div className="lm-actions">
+              <button ref={cancelRef} className="lm-btn lm-cancel" onClick={() => setConfirmOpen(false)}>
+                Cancel
+              </button>
+              <button className="lm-btn lm-confirm" onClick={handleLogout}>
+                Log out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

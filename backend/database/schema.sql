@@ -82,6 +82,7 @@ CREATE TABLE favorites (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
   destination_id INT NOT NULL,
+  date_added TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY unique_fav (user_id, destination_id),
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (destination_id) REFERENCES destinations(id) ON DELETE CASCADE
