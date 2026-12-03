@@ -1,11 +1,17 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, Eye, EyeOff, Lock, Mail, User } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import AuthSide from "../components/AuthSide";
+import "./Auth.css";
 
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
+
+  const [form, setForm] = useState({ name: "", email: "", password: "", confirm: "" });
+  const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -13,23 +19,64 @@ export default function Register() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    if (form.password !== form.confirm) return setError("Passwords do not match.");
+    setBusy(true);
     try {
       await register(form.name, form.email, form.password);
-      navigate("/login");
+      navigate("/login", { state: { registered: true } });
     } catch (err) {
       setError(err.response?.data?.message || "Registration failed");
+    } finally {
+      setBusy(false);
     }
   };
 
   return (
-    <form className="card form" onSubmit={handleSubmit}>
-      <h2>Create account</h2>
-      {error && <p className="error">{error}</p>}
-      <input name="name" placeholder="Full name" value={form.name} onChange={handleChange} required />
-      <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} required />
-      <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} required minLength={6} />
-      <button type="submit">Register</button>
-      <p>Already registered? <Link to="/login">Login</Link></p>
-    </form>
+    <div className="auth">
+      <AuthSide />
+
+      <form className="auth-form" onSubmit={handleSubmit}>
+        <h1>Create Account</h1>
+        <p className="auth-lead">Join TripTrail and start planning your next trip.</p>
+
+        {error && <p className="auth-error">{error}</p>}
+
+        <div className="auth-field">
+          <User size={20} />
+          <input name="name" placeholder="Full Name" value={form.name} onChange={handleChange}
+            required autoComplete="name" />
+        </div>
+
+        <div className="auth-field">
+          <Mail size={20} />
+          <input name="email" type="email" placeholder="Email Address" value={form.email}
+            onChange={handleChange} required autoComplete="email" />
+        </div>
+
+        <div className="auth-field">
+          <Lock size={20} />
+          <input name="password" type={show ? "text" : "password"} placeholder="Password (min. 6 characters)"
+            value={form.password} onChange={handleChange} required minLength={6} autoComplete="new-password" />
+          <button type="button" className="auth-eye" onClick={() => setShow(!show)}
+            aria-label={show ? "Hide password" : "Show password"}>
+            {show ? <EyeOff size={20} /> : <Eye size={20} />}
+          </button>
+        </div>
+
+        <div className="auth-field">
+          <Lock size={20} />
+          <input name="confirm" type={show ? "text" : "password"} placeholder="Confirm Password"
+            value={form.confirm} onChange={handleChange} required autoComplete="new-password" />
+        </div>
+
+        <button type="submit" className="auth-submit" disabled={busy}>
+          {busy ? "Creating account..." : <>Sign Up <ArrowRight size={20} /></>}
+        </button>
+
+        <p className="auth-switch">
+          Already have an account? <Link to="/login" className="auth-link">Log In</Link>
+        </p>
+      </form>
+    </div>
   );
 }

@@ -3,30 +3,42 @@ import api from "../api";
 
 const AuthContext = createContext();
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem("user");
-    return saved ? JSON.parse(saved) : null;
-  });
+const readUser = () => {
+  const saved = localStorage.getItem("user") || sessionStorage.getItem("user");
+  return saved ? JSON.parse(saved) : null;
+};
 
-  const login = async (email, password) => {
+const clearStorage = () => {
+  for (const store of [localStorage, sessionStorage]) {
+    store.removeItem("token");
+    store.removeItem("user");
+  }
+};
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(readUser);
+
+  const login = async (email, password, remember = true) => {
     const { data } = await api.post("/auth/login", { email, password });
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify(data.user));
+    clearStorage();
+    const store = remember ? localStorage : sessionStorage;
+    store.setItem("token", data.token);
+    store.setItem("user", JSON.stringify(data.user));
     setUser(data.user);
+    return data.user; // lets the login page check the role
   };
 
   const register = (name, email, password) =>
     api.post("/auth/register", { name, email, password });
 
   const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    clearStorage();
     setUser(null);
   };
 
   const updateUser = (u) => {
-    localStorage.setItem("user", JSON.stringify(u));
+    const store = localStorage.getItem("user") ? localStorage : sessionStorage;
+    store.setItem("user", JSON.stringify(u));
     setUser(u);
   };
 
