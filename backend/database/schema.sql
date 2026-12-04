@@ -1,5 +1,4 @@
-CREATE DATABASE IF NOT EXISTS triptraildb;
-USE triptraildb;
+USE railway;
 
 CREATE TABLE users (
   id INT AUTO_INCREMENT PRIMARY KEY,

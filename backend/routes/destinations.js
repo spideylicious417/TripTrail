@@ -1,6 +1,7 @@
 const express = require("express");
 const db = require("../config/db");
 const { auth, adminOnly } = require("../middleware/auth");
+const { getWikipedia, getAttractions } = require("../services/externalData");
 
 const router = express.Router();
 
@@ -35,16 +36,30 @@ router.get("/", async (req, res) => {
 // GET /api/destinations/:id (includes attractions and gallery images)
 router.get("/:id", async (req, res) => {
   try {
-    const [dest] = await db.query("SELECT * FROM destinations WHERE id = ?", [req.params.id]);
-    if (!dest.length) return res.status(404).json({ message: "Not found" });
+    const [rows] = await db.query("SELECT * FROM destinations WHERE id = ?", [req.params.id]);
+    if (!rows.length) return res.status(404).json({ message: "Not found" });
+    const d = rows[0];
 
-    const [attractions] = await db.query(
-      "SELECT * FROM attractions WHERE destination_id = ?", [req.params.id]
+    const [dbAttractions] = await db.query(
+      "SELECT * FROM attractions WHERE destination_id = ?", [d.id]
     );
     const [images] = await db.query(
-      "SELECT image_url FROM destination_images WHERE destination_id = ?", [req.params.id]
+      "SELECT image_url FROM destination_images WHERE destination_id = ?", [d.id]
     );
-    res.json({ ...dest[0], attractions, images: images.map((i) => i.image_url) });
+
+    // API data fills the gaps; if an API fails, the page still loads from MySQL
+    const [wiki, apiAttractions] = await Promise.all([
+      getWikipedia(d.wiki_title || d.name).catch(() => null),
+      dbAttractions.length ? [] : getAttractions(d.latitude, d.longitude).catch(() => []),
+    ]);
+
+    res.json({
+      ...d,
+      about: d.about || wiki?.about || d.description,
+      image_url: d.image_url || wiki?.image || null,
+      attractions: dbAttractions.length ? dbAttractions : apiAttractions,
+      images: images.map((i) => i.image_url),
+    });
   } catch (err) {
     console.error(err);
     res.status(500).json({ message: "Server error" });
