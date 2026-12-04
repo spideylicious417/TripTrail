@@ -110,3 +110,25 @@
   .btn-pill { padding: 8px 18px; font-size: 0.9rem; }
   .nav-links { gap: 18px; font-size: 0.95rem; }
 }
+
+/* Links: always one straight line, scaled to the screen width */
+@media (max-width: 800px) {
+  .nav-links {
+    order: 3;
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;   /* spreads links edge to edge */
+    gap: clamp(6px, 2vw, 18px);
+    font-size: clamp(0.7rem, 3.4vw, 1rem);  /* shrinks on small phones */
+    overflow-x: auto;                 /* safety net, almost never needed */
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+
+  .nav-links a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 8px 0;
+  }
+}
