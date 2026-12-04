@@ -13,7 +13,7 @@ const slug = (t) => encodeURIComponent(t.replace(/ /g, "_"));
 // Use a sharper thumbnail when the original is big enough
 function bestImage(d) {
   const o = d.originalimage, t = d.thumbnail;
-  if (t && o && o.width >= 1000) return t.source.replace(/\/\d+px-/, "/1000px-");
+  if (t && o && o.width >= 960) return t.source.replace(/\/\d+px-/, "/960px-");
   return o?.source || t?.source || null;
 }
 
