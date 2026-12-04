@@ -74,29 +74,6 @@
 .auth-google:hover { background: var(--sky-faint); }
 .auth-switch { margin: 4px 0 0; text-align: center; color: var(--navy); }
 
-/* Register as: User / Admin */
-.auth-role { margin-bottom: 4px; }
-.auth-role-label {
-  display: block; margin-bottom: 8px;
-  font-weight: 600; color: var(--navy);
-}
-.auth-role-options { display: flex; gap: 12px; }
-.auth-role-options button,
-.auth-role-options button:hover,
-.auth-role-options button:focus {
-  flex: 1;
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 12px; font-size: 1rem; font-weight: 600;
-  border: 2px solid var(--sky-border); border-radius: 12px;
-  background: white; color: var(--navy);
-  cursor: pointer;
-}
-.auth-role-options button:hover { background: var(--sky-soft); }
-.auth-role-options button svg { color: currentColor; }
-.auth-role-options button.active,
-.auth-role-options button.active:hover {
-  background: var(--primary); border-color: var(--primary); color: white;
-}
 
 /* Messages */
 .auth-error { margin: 0; background: #fee2e2; color: #b91c1c; padding: 8px 14px; border-radius: 8px; }

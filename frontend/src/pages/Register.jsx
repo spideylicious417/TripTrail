@@ -51,24 +51,22 @@ export default function Register() {
 
         {error && <p className="auth-error">{error}</p>}
 
-        <div className="auth-role">
-          <span className="auth-role-label">Register as</span>
-          <div className="auth-role-options">
-            <button
-              type="button"
-              className={form.role === "user" ? "active" : ""}
-              onClick={() => setRole("user")}
-            >
-              <User size={18} /> User
-            </button>
-            <button
-              type="button"
-              className={form.role === "admin" ? "active" : ""}
-              onClick={() => setRole("admin")}
-            >
-              <ShieldCheck size={18} /> Admin
-            </button>
-          </div>
+        <p className="auth-lead">Register as</p>
+        <div className="auth-toggle">
+          <button
+            type="button"
+            className={form.role === "user" ? "on" : ""}
+            onClick={() => setRole("user")}
+          >
+            <User size={20} /> User
+          </button>
+          <button
+            type="button"
+            className={form.role === "admin" ? "on" : ""}
+            onClick={() => setRole("admin")}
+          >
+            <ShieldCheck size={20} /> Admin
+          </button>
         </div>
 
         <div className="auth-field">
