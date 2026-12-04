@@ -6,7 +6,7 @@ const db = require("../config/db");
 const router = express.Router();
 
 router.post("/register", async (req, res) => {
-  const { name, email, password } = req.body;
+  const { name, email, password, role, adminCode } = req.body;
   if (!name || !email || !password)
     return res.status(400).json({ message: "All fields are required" });
   try {
@@ -19,10 +19,19 @@ router.post("/register", async (req, res) => {
     if (existing.length)
       return res.status(409).json({ message: "Email already registered" });
 
+    // Only "admin" with the correct secret code becomes admin; everything else is "user"
+    let finalRole = "user";
+    if (role === "admin") {
+      const expected = process.env.ADMIN_SIGNUP_CODE;
+      if (!expected || adminCode !== expected)
+        return res.status(403).json({ message: "Invalid admin access code" });
+      finalRole = "admin";
+    }
+
     const hash = await bcrypt.hash(password, 10);
     await db.query(
-      "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
-      [name, email, hash]
+      "INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)",
+      [name, email, hash, finalRole]
     );
     res.status(201).json({ message: "Registered successfully" });
   } catch (err) {

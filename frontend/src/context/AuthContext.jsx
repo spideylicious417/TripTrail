@@ -28,8 +28,8 @@ export function AuthProvider({ children }) {
     return data.user; // lets the login page check the role
   };
 
-  const register = (name, email, password) =>
-    api.post("/auth/register", { name, email, password });
+  const register = (name, email, password, role = "user", adminCode = "") =>
+    api.post("/auth/register", { name, email, password, role, adminCode });
 
   const logout = () => {
     clearStorage();

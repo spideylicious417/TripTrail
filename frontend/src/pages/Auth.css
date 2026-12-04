@@ -74,6 +74,29 @@
 .auth-google:hover { background: var(--sky-faint); }
 .auth-switch { margin: 4px 0 0; text-align: center; color: var(--navy); }
 
+.auth-role { margin-bottom: 16px; }
+.auth-role-label { display: block; font-weight: 600; margin-bottom: 8px; }
+.auth-role-options { display: flex; gap: 12px; }
+.auth-role-options button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: 2px solid #d0d7e2;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+.auth-role-options button.active {
+  border-color: #1a56bd;
+  background: #eaf1fd;
+  color: #1a56bd;
+  font-weight: 600;
+}
+
 /* Messages */
 .auth-error { margin: 0; background: #fee2e2; color: #b91c1c; padding: 8px 14px; border-radius: 8px; }
 .auth-notice { margin: 0; background: var(--sky-soft); color: var(--navy); padding: 8px 14px; border-radius: 8px; }
