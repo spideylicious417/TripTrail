@@ -38,6 +38,7 @@ export default function Destinations() {
   const [applied, setApplied] = useState(DEFAULT_FILTERS); // what's actually used
   const [page, setPage] = useState(1);
   const [message, setMessage] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   // load destinations once
   useEffect(() => {
@@ -142,50 +143,69 @@ export default function Destinations() {
 
       <div className="dp-layout">
         {/* SIDEBAR */}
-        <aside className="dp-sidebar">
-          <h3 className="dp-side-title">☰ Filter Results</h3>
-
-          <label className="dp-label">📍 Location</label>
-          <select
-            value={draft.location}
-            onChange={(e) => setDraft({ ...draft, location: e.target.value })}
+        <aside className={`dp-sidebar ${filtersOpen ? "open" : ""}`}>
+          <button
+            type="button"
+            className="dp-side-toggle"
+            onClick={() => setFiltersOpen((o) => !o)}
+            aria-expanded={filtersOpen}
+            aria-controls="dp-filter-body"
           >
-            <option value="">All Locations</option>
-            {locations.map((l) => <option key={l} value={l}>{l}</option>)}
-          </select>
+            <span>☰ Filter Results</span>
+            <span className="dp-chevron">▾</span>
+          </button>
 
-          <label className="dp-label">▦ Category</label>
-          <div className="dp-checks">
-            {[...CATEGORIES, "others"].map((c) => (
-              <label key={c} className="dp-check">
-                <input
-                  type="checkbox"
-                  checked={draft.categories.includes(c)}
-                  onChange={() => toggleCategory(c)}
-                />
-                {c.charAt(0).toUpperCase() + c.slice(1)}
-              </label>
-            ))}
+          <div className="dp-filter-body" id="dp-filter-body">
+            <label className="dp-label">📍 Location</label>
+            <select
+              value={draft.location}
+              onChange={(e) => setDraft({ ...draft, location: e.target.value })}
+            >
+              <option value="">All Locations</option>
+              {locations.map((l) => <option key={l} value={l}>{l}</option>)}
+            </select>
+
+            <label className="dp-label">▦ Category</label>
+            <div className="dp-checks">
+              {[...CATEGORIES, "others"].map((c) => (
+                <label key={c} className="dp-check">
+                  <input
+                    type="checkbox"
+                    checked={draft.categories.includes(c)}
+                    onChange={() => toggleCategory(c)}
+                  />
+                  {c.charAt(0).toUpperCase() + c.slice(1)}
+                </label>
+              ))}
+            </div>
+
+            <label className="dp-label">👛 Budget</label>
+            <select
+              value={draft.budget}
+              onChange={(e) => setDraft({ ...draft, budget: Number(e.target.value) })}
+            >
+              {BUDGETS.map((b, i) => <option key={b.label} value={i}>{b.label}</option>)}
+            </select>
+
+            <label className="dp-label">⇅ Sort By</label>
+            <select
+              value={draft.sort}
+              onChange={(e) => setDraft({ ...draft, sort: e.target.value })}
+            >
+              {SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+            </select>
+
+            <button
+              className="dp-apply"
+              onClick={() => {
+                setApplied(draft);
+                setFiltersOpen(false); // collapse after applying so results are visible
+              }}
+            >
+              Apply
+            </button>
+            <button className="dp-reset" onClick={resetFilters}>Reset filters</button>
           </div>
-
-          <label className="dp-label">👛 Budget</label>
-          <select
-            value={draft.budget}
-            onChange={(e) => setDraft({ ...draft, budget: Number(e.target.value) })}
-          >
-            {BUDGETS.map((b, i) => <option key={b.label} value={i}>{b.label}</option>)}
-          </select>
-
-          <label className="dp-label">⇅ Sort By</label>
-          <select
-            value={draft.sort}
-            onChange={(e) => setDraft({ ...draft, sort: e.target.value })}
-          >
-            {SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
-          </select>
-
-          <button className="dp-apply" onClick={() => setApplied(draft)}>Apply</button>
-          <button className="dp-reset" onClick={resetFilters}>Reset filters</button>
         </aside>
 
         {/* MAIN */}
