@@ -31,21 +31,21 @@ export default function ManageDestinations() {
 
   return (
     <>
-      <div className="ad-page-head">
+      <div className="adm-page-head">
         <div>
           <h1>Manage Destinations</h1>
-          <p className="ad-sub">{rows.length} destinations in total</p>
+          <p className="adm-sub">{rows.length} destinations in total</p>
         </div>
-        <div className="ad-actions">
-          <Link to="/admin/import" className="ad-btn ghost">Import from Wikipedia</Link>
-          <Link to="/admin/destinations/new" className="ad-btn">＋ Add Destination</Link>
+        <div className="adm-actions">
+          <Link to="/admin/import" className="adm-btn ghost">Import from Wikipedia</Link>
+          <Link to="/admin/destinations/new" className="adm-btn">＋ Add Destination</Link>
         </div>
       </div>
 
-      {(msg || error) && <p className={error ? "ad-error" : "ad-toast"}>{msg || error}</p>}
+      {(msg || error) && <p className={error ? "adm-error" : "adm-toast"}>{msg || error}</p>}
 
-      <div className="ad-card">
-        <div className="ad-toolbar">
+      <div className="adm-card">
+        <div className="adm-toolbar">
           <input placeholder="Search name or location" value={q} onChange={(e) => setQ(e.target.value)} />
           <select value={cat} onChange={(e) => setCat(e.target.value)}>
             <option value="">All categories</option>
@@ -53,31 +53,31 @@ export default function ManageDestinations() {
           </select>
         </div>
 
-        <div className="ad-table-wrap">
-          <table className="ad-table">
+        <div className="adm-table-wrap">
+          <table className="adm-table">
             <thead>
               <tr><th></th><th>Destination</th><th>Category</th><th>Avg budget</th><th>Rating</th><th>Actions</th></tr>
             </thead>
             <tbody>
               {shown.map((d) => (
                 <tr key={d.id}>
-                  <td>{d.image_url ? <img className="ad-thumb" src={d.image_url} alt="" /> : <div className="ad-thumb" />}</td>
-                  <td><b>{d.name}</b><br /><small className="ad-muted">{d.location}</small></td>
-                  <td><span className="ad-badge">{d.category || "others"}</span></td>
+                  <td>{d.image_url ? <img className="adm-thumb" src={d.image_url} alt="" /> : <div className="adm-thumb" />}</td>
+                  <td><b>{d.name}</b><br /><small className="adm-muted">{d.location}</small></td>
+                  <td><span className="adm-badge">{d.category || "others"}</span></td>
                   <td>{peso(d.avg_budget)}</td>
                   <td>{d.rating ? `★ ${Number(d.rating).toFixed(1)} (${d.review_count})` : "—"}</td>
                   <td>
-                    <div className="ad-actions">
-                      <Link to={`/destinations/${d.id}`} className="ad-btn ghost small">View</Link>
-                      <Link to={`/admin/destinations/${d.id}/edit`} className="ad-btn ghost small">Edit</Link>
-                      <button className="ad-btn danger small" onClick={() => remove(d)}>Delete</button>
+                    <div className="adm-actions">
+                      <Link to={`/destinations/${d.id}`} className="adm-btn ghost small">View</Link>
+                      <Link to={`/admin/destinations/${d.id}/edit`} className="adm-btn ghost small">Edit</Link>
+                      <button className="adm-btn danger small" onClick={() => remove(d)}>Delete</button>
                     </div>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {shown.length === 0 && <p className="ad-empty">No destinations found.</p>}
+          {shown.length === 0 && <p className="adm-empty">No destinations found.</p>}
         </div>
       </div>
     </>

@@ -49,17 +49,17 @@ export default function Dashboard() {
 
   return (
     <>
-      <section className="ad-hero">
+      <section className="adm-hero">
         <h1>Welcome back, {user.name}!</h1>
         <p>Here's what's happening with TripTrail today.</p>
       </section>
 
-      {error && <p className="ad-error">{error}</p>}
+      {error && <p className="adm-error">{error}</p>}
 
-      <div className="ad-stats">
+      <div className="adm-stats">
         {CARDS.map((c) => (
-          <div className="ad-card ad-stat" key={c.key}>
-            <span className={`ad-stat-icon ${c.cls}`}>{c.icon}</span>
+          <div className="adm-card adm-stat" key={c.key}>
+            <span className={`adm-stat-icon ${c.cls}`}>{c.icon}</span>
             <div>
               <small>{c.label}</small>
               <b>{stats ? stats[c.key].total.toLocaleString() : "…"}</b>
@@ -69,9 +69,9 @@ export default function Dashboard() {
         ))}
       </div>
 
-      <div className="ad-dash">
-        <div className="ad-card">
-          <div className="ad-card-head">
+      <div className="adm-dash">
+        <div className="adm-card">
+          <div className="adm-card-head">
             <h2><BarChart3 size={20} /> Analytics Overview</h2>
             <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
               <option value={7}>Last 7 Days</option>
@@ -79,7 +79,7 @@ export default function Dashboard() {
               <option value={90}>Last 90 Days</option>
             </select>
           </div>
-          <div className="ad-legend">
+          <div className="adm-legend">
             {SERIES.map((s) => (
               <span key={s.key}><i style={{ background: s.color }} />{s.label}</span>
             ))}
@@ -87,28 +87,28 @@ export default function Dashboard() {
           <LineChart data={chart} />
         </div>
 
-        <div className="ad-card">
+        <div className="adm-card">
           <h2><Megaphone size={20} /> Recent Activities</h2>
-          <ul className="ad-feed">
+          <ul className="adm-feed">
             {activity.map((a, i) => (
               <li key={i}>
-                <span className="ad-feed-icon">{FEED_ICONS[a.kind]}</span>
+                <span className="adm-feed-icon">{FEED_ICONS[a.kind]}</span>
                 <div><b>{a.title}</b><small>{a.detail}</small></div>
                 <time>{timeAgo(a.created_at)}</time>
               </li>
             ))}
-            {activity.length === 0 && <li className="ad-muted">No activity yet.</li>}
+            {activity.length === 0 && <li className="adm-muted">No activity yet.</li>}
           </ul>
         </div>
       </div>
 
-      <div className="ad-dash">
-        <div className="ad-card">
-          <div className="ad-card-head">
+      <div className="adm-dash">
+        <div className="adm-card">
+          <div className="adm-card-head">
             <h2><Trophy size={20} /> Top Destinations</h2>
             <Link to="/admin/reports">View All →</Link>
           </div>
-          <div className="ad-top">
+          <div className="adm-top">
             {top.map((d) => (
               <Link to={`/destinations/${d.id}`} key={d.id}>
                 <img src={d.image_url || undefined} alt="" />
@@ -118,13 +118,13 @@ export default function Dashboard() {
                 </div>
               </Link>
             ))}
-            {top.length === 0 && <p className="ad-muted">No destinations yet.</p>}
+            {top.length === 0 && <p className="adm-muted">No destinations yet.</p>}
           </div>
         </div>
 
-        <div className="ad-card">
+        <div className="adm-card">
           <h2><Zap size={20} /> Quick Actions</h2>
-          <div className="ad-quick">
+          <div className="adm-quick">
             <Link to="/admin/destinations/new"><MapPin size={24} />Add Destination</Link>
             <Link to="/admin/users"><Users size={24} />Manage Users</Link>
             <Link to="/admin/itineraries"><CalendarDays size={24} />Manage Itineraries</Link>

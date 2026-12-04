@@ -30,7 +30,7 @@ export default function DestinationForm() {
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const input = (k, label, props = {}) => (
-    <div className="ad-field">
+    <div className="adm-field">
       <label>{label}</label>
       <input value={form[k]} onChange={set(k)} {...props} />
     </div>
@@ -51,22 +51,22 @@ export default function DestinationForm() {
 
   return (
     <>
-      <div className="ad-page-head">
+      <div className="adm-page-head">
         <h1>{editing ? "Edit Destination" : "Add Destination"}</h1>
-        <Link to="/admin/destinations" className="ad-btn ghost">← Back</Link>
+        <Link to="/admin/destinations" className="adm-btn ghost">← Back</Link>
       </div>
 
-      <form className="ad-form" onSubmit={submit}>
-        {error && <p className="ad-error">{error}</p>}
+      <form className="adm-form" onSubmit={submit}>
+        {error && <p className="adm-error">{error}</p>}
 
-        <div className="ad-card">
+        <div className="adm-card">
           <h2>Basic info</h2>
-          <div className="ad-grid2">
+          <div className="adm-grid2">
             {input("name", "Name *", { required: true })}
             {input("location", "Location * (e.g. Aklan, Philippines)", { required: true })}
           </div>
-          <div className="ad-grid2">
-            <div className="ad-field">
+          <div className="adm-grid2">
+            <div className="adm-field">
               <label>Category</label>
               <select value={form.category} onChange={set("category")}>
                 <option value="">Others</option>
@@ -75,46 +75,46 @@ export default function DestinationForm() {
             </div>
             {input("tags", "Tags (comma separated)", { placeholder: "Beach, Island, Relaxation" })}
           </div>
-          <div className="ad-field">
+          <div className="adm-field">
             <label>Short description</label>
             <textarea rows="2" value={form.description} onChange={set("description")} />
           </div>
-          <div className="ad-field">
+          <div className="adm-field">
             <label>About (full description)</label>
             <textarea rows="5" value={form.about} onChange={set("about")} />
           </div>
         </div>
 
-        <div className="ad-card">
+        <div className="adm-card">
           <h2>Budget & travel</h2>
-          <div className="ad-grid3">
+          <div className="adm-grid3">
             {input("avg_budget", "Average budget (₱)", { type: "number", min: 0 })}
             {input("budget_min", "Min per day (₱)", { type: "number", min: 0 })}
             {input("budget_max", "Max per day (₱)", { type: "number", min: 0 })}
           </div>
-          <div className="ad-grid2">
+          <div className="adm-grid2">
             {input("best_time", "Best time to visit", { placeholder: "November – April" })}
             {input("travel_time", "Travel time", { placeholder: "~1 hr (from Manila)" })}
           </div>
         </div>
 
-        <div className="ad-card">
+        <div className="adm-card">
           <h2>Location & photos</h2>
-          <div className="ad-grid3">
+          <div className="adm-grid3">
             {input("latitude", "Latitude", { type: "number", step: "any" })}
             {input("longitude", "Longitude", { type: "number", step: "any" })}
             {input("wiki_title", "Wikipedia title (optional)")}
           </div>
           {input("image_url", "Main image URL")}
-          <div className="ad-field">
+          <div className="adm-field">
             <label>Gallery image URLs (one per line)</label>
             <textarea rows="4" value={form.images} onChange={set("images")} />
           </div>
         </div>
 
-        <div className="ad-form-actions">
-          <Link to="/admin/destinations" className="ad-btn ghost">Cancel</Link>
-          <button type="submit" className="ad-btn">{editing ? "Save changes" : "Add destination"}</button>
+        <div className="adm-form-actions">
+          <Link to="/admin/destinations" className="adm-btn ghost">Cancel</Link>
+          <button type="submit" className="adm-btn">{editing ? "Save changes" : "Add destination"}</button>
         </div>
       </form>
     </>

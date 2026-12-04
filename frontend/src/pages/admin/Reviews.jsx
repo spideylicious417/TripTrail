@@ -29,25 +29,25 @@ export default function Reviews() {
 
   return (
     <>
-      <div className="ad-page-head">
+      <div className="adm-page-head">
         <div>
           <h1>Reviews & Ratings</h1>
-          <p className="ad-sub">{rows.length} reviews · average rating {average}</p>
+          <p className="adm-sub">{rows.length} reviews · average rating {average}</p>
         </div>
       </div>
 
-      {(msg || error) && <p className={error ? "ad-error" : "ad-toast"}>{msg || error}</p>}
+      {(msg || error) && <p className={error ? "adm-error" : "adm-toast"}>{msg || error}</p>}
 
-      <div className="ad-card">
-        <div className="ad-toolbar">
+      <div className="adm-card">
+        <div className="adm-toolbar">
           <input placeholder="Search destination, user or comment" value={q} onChange={(e) => setQ(e.target.value)} />
           <select value={rating} onChange={(e) => setRating(e.target.value)}>
             <option value="">All ratings</option>
             {[5, 4, 3, 2, 1].map((n) => <option key={n} value={n}>{n} stars</option>)}
           </select>
         </div>
-        <div className="ad-table-wrap">
-          <table className="ad-table">
+        <div className="adm-table-wrap">
+          <table className="adm-table">
             <thead>
               <tr><th>Destination</th><th>User</th><th>Rating</th><th>Comment</th><th>Date</th><th></th></tr>
             </thead>
@@ -56,15 +56,15 @@ export default function Reviews() {
                 <tr key={r.id}>
                   <td><b>{r.destination_name}</b></td>
                   <td>{r.user_name}</td>
-                  <td className="ad-stars">{stars(r.rating)}</td>
-                  <td>{r.comment || <span className="ad-muted">No comment</span>}</td>
+                  <td className="adm-stars">{stars(r.rating)}</td>
+                  <td>{r.comment || <span className="adm-muted">No comment</span>}</td>
                   <td>{fmtDate(r.created_at)}</td>
-                  <td><button className="ad-btn danger small" onClick={() => remove(r)}>Delete</button></td>
+                  <td><button className="adm-btn danger small" onClick={() => remove(r)}>Delete</button></td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {shown.length === 0 && <p className="ad-empty">No reviews found.</p>}
+          {shown.length === 0 && <p className="adm-empty">No reviews found.</p>}
         </div>
       </div>
     </>

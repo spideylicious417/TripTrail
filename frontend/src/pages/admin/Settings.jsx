@@ -37,51 +37,51 @@ export default function Settings() {
 
   return (
     <>
-      <div className="ad-page-head"><h1>Settings</h1></div>
+      <div className="adm-page-head"><h1>Settings</h1></div>
 
-      <div className="ad-grid2" style={{ alignItems: "start" }}>
-        <form className="ad-card" onSubmit={saveProfile}>
+      <div className="adm-grid2" style={{ alignItems: "start" }}>
+        <form className="adm-card" onSubmit={saveProfile}>
           <h2>Admin profile</h2>
-          {profileMsg && <p className={profileMsg.ok ? "ad-toast" : "ad-error"}>{profileMsg.text}</p>}
-          <div className="ad-field">
+          {profileMsg && <p className={profileMsg.ok ? "adm-toast" : "adm-error"}>{profileMsg.text}</p>}
+          <div className="adm-field">
             <label>Name</label>
             <input required value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} />
           </div>
-          <div className="ad-field">
+          <div className="adm-field">
             <label>Email</label>
             <input value={user.email} disabled />
           </div>
-          <div className="ad-field">
+          <div className="adm-field">
             <label>Current password</label>
             <input type="password" value={profile.currentPassword}
               onChange={(e) => setProfile({ ...profile, currentPassword: e.target.value })} />
           </div>
-          <div className="ad-field">
+          <div className="adm-field">
             <label>New password (leave blank to keep)</label>
             <input type="password" minLength={6} value={profile.newPassword}
               onChange={(e) => setProfile({ ...profile, newPassword: e.target.value })} />
           </div>
-          <button className="ad-btn" type="submit">Save profile</button>
+          <button className="adm-btn" type="submit">Save profile</button>
         </form>
 
-        <form className="ad-card" onSubmit={saveSite}>
+        <form className="adm-card" onSubmit={saveSite}>
           <h2>Website settings</h2>
-          {siteMsg && <p className={siteMsg.ok ? "ad-toast" : "ad-error"}>{siteMsg.text}</p>}
-          <div className="ad-field">
+          {siteMsg && <p className={siteMsg.ok ? "adm-toast" : "adm-error"}>{siteMsg.text}</p>}
+          <div className="adm-field">
             <label>Site name</label>
             <input value={site.site_name} onChange={(e) => setSite({ ...site, site_name: e.target.value })} />
           </div>
-          <div className="ad-field">
+          <div className="adm-field">
             <label>Contact email</label>
             <input type="email" value={site.contact_email}
               onChange={(e) => setSite({ ...site, contact_email: e.target.value })} />
           </div>
-          <label className="ad-check">
+          <label className="adm-check">
             <input type="checkbox" checked={site.allow_registration === "true"}
               onChange={(e) => setSite({ ...site, allow_registration: String(e.target.checked) })} />
             Allow new user registrations
           </label>
-          <button className="ad-btn" type="submit">Save settings</button>
+          <button className="adm-btn" type="submit">Save settings</button>
         </form>
       </div>
     </>

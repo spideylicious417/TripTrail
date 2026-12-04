@@ -39,71 +39,71 @@ export default function Reports() {
 
   return (
     <>
-      <div className="ad-page-head">
+      <div className="adm-page-head">
         <div>
           <h1>Reports</h1>
-          <p className="ad-sub">Website statistics and activity</p>
+          <p className="adm-sub">Website statistics and activity</p>
         </div>
-        <div className="ad-actions ad-noprint">
+        <div className="adm-actions adm-noprint">
           <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
             <option value={7}>Last 7 days</option>
             <option value={30}>Last 30 days</option>
             <option value={90}>Last 90 days</option>
           </select>
-          <button className="ad-btn ghost" onClick={exportCsv}><Download size={16} /> Export CSV</button>
-          <button className="ad-btn" onClick={() => window.print()}><Printer size={16} /> Print</button>
+          <button className="adm-btn ghost" onClick={exportCsv}><Download size={16} /> Export CSV</button>
+          <button className="adm-btn" onClick={() => window.print()}><Printer size={16} /> Print</button>
         </div>
       </div>
 
-      {error && <p className="ad-error">{error}</p>}
+      {error && <p className="adm-error">{error}</p>}
 
-      <div className="ad-stats">
-        <div className="ad-card ad-stat"><span className="ad-stat-icon blue"><Users size={26} /></span>
+      <div className="adm-stats">
+        <div className="adm-card adm-stat"><span className="adm-stat-icon blue"><Users size={26} /></span>
           <div><small>New users ({days} days)</small><b>{sum("users")}</b></div></div>
-        <div className="ad-card ad-stat"><span className="ad-stat-icon gold"><CalendarDays size={26} /></span>
+        <div className="adm-card adm-stat"><span className="adm-stat-icon gold"><CalendarDays size={26} /></span>
           <div><small>New itineraries ({days} days)</small><b>{sum("itineraries")}</b></div></div>
-        <div className="ad-card ad-stat"><span className="ad-stat-icon sky"><MapPin size={26} /></span>
+        <div className="adm-card adm-stat"><span className="adm-stat-icon sky"><MapPin size={26} /></span>
           <div><small>Total destinations</small><b>{stats ? stats.destinations.total : "…"}</b></div></div>
-        <div className="ad-card ad-stat"><span className="ad-stat-icon navy"><Star size={26} /></span>
+        <div className="adm-card adm-stat"><span className="adm-stat-icon navy"><Star size={26} /></span>
           <div><small>Total reviews</small><b>{stats ? stats.reviews.total : "…"}</b></div></div>
       </div>
 
-      <div className="ad-card" style={{ marginBottom: 20 }}>
+      <div className="adm-card" style={{ marginBottom: 20 }}>
         <h2>Daily activity</h2>
-        <div className="ad-legend">
+        <div className="adm-legend">
           {SERIES.map((s) => <span key={s.key}><i style={{ background: s.color }} />{s.label}</span>)}
         </div>
         <LineChart data={chart} />
       </div>
 
-      <div className="ad-dash">
-        <div className="ad-card">
+      <div className="adm-dash">
+        <div className="adm-card">
           <h2><Trophy size={20} /> Most popular destinations</h2>
-          <p className="ad-muted" style={{ marginTop: 0 }}>Ranked by favorites + times planned in trips</p>
-          <div className="ad-table-wrap">
-            <table className="ad-table">
+          <p className="adm-muted" style={{ marginTop: 0 }}>Ranked by favorites + times planned in trips</p>
+          <div className="adm-table-wrap">
+            <table className="adm-table">
               <thead><tr><th>Destination</th><th>Saves</th><th>Planned</th><th>Popularity</th></tr></thead>
               <tbody>
                 {report.top.map((d) => (
                   <tr key={d.id}>
-                    <td><b>{d.name}</b><br /><small className="ad-muted">{d.location}</small></td>
+                    <td><b>{d.name}</b><br /><small className="adm-muted">{d.location}</small></td>
                     <td>{d.saves}</td>
                     <td>{d.planned}</td>
                     <td style={{ minWidth: 120 }}>
-                      <div className="ad-bar"><div><i style={{ width: `${((d.saves + d.planned) / topMax) * 100}%` }} /></div></div>
+                      <div className="adm-bar"><div><i style={{ width: `${((d.saves + d.planned) / topMax) * 100}%` }} /></div></div>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            {report.top.length === 0 && <p className="ad-empty">No data yet.</p>}
+            {report.top.length === 0 && <p className="adm-empty">No data yet.</p>}
           </div>
         </div>
 
-        <div className="ad-card">
+        <div className="adm-card">
           <h2>Destinations by category</h2>
           {report.categories.map((c) => (
-            <div className="ad-bar" key={c.category}>
+            <div className="adm-bar" key={c.category}>
               <span>{c.category}</span>
               <div><i style={{ width: `${(c.c / catMax) * 100}%` }} /></div>
               <b>{c.c}</b>
