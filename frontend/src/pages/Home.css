@@ -126,3 +126,17 @@
   .hero-search button { padding: 10px 16px; font-size: 0.9rem; }
   .popular-head h2 { font-size: 1.4rem; }
 }
+
+@media (max-width: 800px) {
+  .home .hero {
+    min-height: 0 !important;
+    display: block !important;
+  }
+  .home .hero .hero-image {
+    display: none !important;
+  }
+  .home .hero .hero-text {
+    padding: 28px 20px 32px !important;
+    justify-content: flex-start !important;
+  }
+}
